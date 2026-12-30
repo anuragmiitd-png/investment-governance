@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investment Governance</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">Investment Governance</div>
+  <nav>
+    <button data-view="overview" class="nav-btn active">Overview</button>
+    <button data-view="cases" class="nav-btn">Cases <span id="nav-cases" class="badge"></span></button>
+    <button data-view="committee" class="nav-btn">Committee <span id="nav-committee" class="badge"></span></button>
+    <button data-view="outcomes" class="nav-btn">Outcomes</button>
+  </nav>
+  <button id="new-case-btn" class="primary">+ New case</button>
+</header>
+
+<main>
+  <!-- OVERVIEW -->
+  <section id="view-overview" class="view active">
+    <div class="cards">
+      <div class="card"><div class="card-label">Capital requested</div><div class="card-value" id="ov-requested">—</div></div>
+      <div class="card"><div class="card-label">Pipeline NPV</div><div class="card-value" id="ov-npv">—</div></div>
+      <div class="card"><div class="card-label">Capital approved</div><div class="card-value" id="ov-approved">—</div></div>
+      <div class="card"><div class="card-label">Delivered vs promised</div><div class="card-value" id="ov-delivered">—</div><div class="card-sub" id="ov-delivered-sub"></div></div>
+    </div>
+    <h2>Pipeline by status</h2>
+    <div id="ov-counts" class="counts"></div>
+    <h2>Latest cases</h2>
+    <div id="ov-latest"></div>
+  </section>
+
+  <!-- CASES -->
+  <section id="view-cases" class="view">
+    <div class="filters">
+      <button data-filter="all" class="filter-btn active">All</button>
+      <button data-filter="draft" class="filter-btn">Draft</button>
+      <button data-filter="in_committee" class="filter-btn">In committee</button>
+      <button data-filter="approved" class="filter-btn">Approved</button>
+      <button data-filter="rejected" class="filter-btn">Rejected</button>
+    </div>
+    <div id="case-list"></div>
+  </section>
+
+  <!-- CASE DETAIL -->
+  <section id="view-detail" class="view">
+    <button id="detail-back" class="ghost">← Back to cases</button>
+    <div id="detail-body"></div>
+  </section>
+
+  <!-- NEW CASE -->
+  <section id="view-new" class="view">
+    <h2>New business case</h2>
+    <form id="case-form">
+      <label>Title <input name="title" required placeholder="e.g. Data platform consolidation"></label>
+      <label>Sponsor <input name="sponsor" placeholder="e.g. VP Engineering"></label>
+      <label>Category
+        <select name="category">
+          <option>Technology</option><option>Operations</option><option>Product</option>
+          <option>Sales & Marketing</option><option>Facilities</option><option>Other</option>
+        </select>
+      </label>
+      <label>Capital ask ($) <input name="ask" type="number" min="1" step="any" required placeholder="100000"></label>
+      <label>Discount rate (%) <input name="discount_rate" type="number" step="any" value="10"></label>
+      <label>Strategic score (1–5) <input name="strategic_score" type="number" min="1" max="5" value="3"></label>
+      <fieldset>
+        <legend>Forecast net cash benefit by year ($)</legend>
+        <div id="flow-inputs"></div>
+        <button type="button" id="add-year" class="ghost">+ Add year</button>
+      </fieldset>
+      <div class="live-scores">
+        <div>NPV <strong id="live-npv">—</strong></div>
+        <div>IRR <strong id="live-irr">—</strong></div>
+        <div>Payback <strong id="live-payback">—</strong></div>
+      </div>
+      <label>Risks & assumptions <textarea name="risks" rows="3" placeholder="Key risks, dependencies, assumptions"></textarea></label>
+      <div class="form-actions">
+        <button type="submit" class="primary">Save draft</button>
+        <button type="button" id="cancel-new" class="ghost">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- COMMITTEE -->
+  <section id="view-committee" class="view">
+    <h2>Investment committee</h2>
+    <p class="muted">Cases awaiting a decision, ranked by NPV. Decisions and notes stay on the record.</p>
+    <div id="committee-list"></div>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section id="view-outcomes" class="view">
+    <h2>Outcomes — delivered vs promised</h2>
+    <p class="muted">Approved cases only. Record actual results by year and watch the variance against the original forecast.</p>
+    <div id="outcome-list"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

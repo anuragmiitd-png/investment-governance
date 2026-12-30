@@ -1,0 +1,1 @@
+{"description":"Investment governance for mid-size company finance teams: business-case intake, NPV/IRR/payback scoring, investment-committee approvals, and outcome tracking against forecast.","engines":{"node":">=22"},"name":"investment-governance","private":true,"scripts":{"dev":"node --watch server.js","start":"node server.js"},"type":"module","version":"0.1.0"}
